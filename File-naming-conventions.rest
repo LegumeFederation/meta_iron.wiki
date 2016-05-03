@@ -1,0 +1,36 @@
+We desire a file naming scheme with the following features:
+
+:Discoverable: File name patterns should be regular, registered in a dictionary, and largely discoverable without reference to metadata.  For example, files matching the pattern ``*peptide*.faa`` should be peptides in FASTA format.
+
+:Informative: Information regarding purpose should be included.  For example, most people would be able to get that ``*genome_low_qual*.fna`` implies low-quality genomic regions.
+
+:OS-Neutral and Web-Safe: Names that require character mapping into URLs and then re-mapping after transfer should be disallowed. This implies certain characters are illegal, e.g., blanks.
+
+:Stable: File names should be stable and reproducible.  That is, later versions and additions should not require renaming.
+
+:Optionally Versioned:  Versions are not always needed or helpful, and un-versioned files will be assumed to be the least recent. 
+
+:Prefixed: Beginnings of file names should start with the same pattern (e.g., ``LegFed``) to indicate adherence to naming and metadata standards.
+
+:Hierarchical But Flattened: Directory hierarchy information is useful, but should be recapitulated in file names.  For example ``LegFed.species_Medicago_truncatula.genome_R108_HM340_v1.0.assembly.nucleotides.fna``.  This *will* result in long file names, but results in a traceable provenance.
+
+:Mappable:  File names should be able to be processed into URLs with minimal additional metadata.  This allows for both reproducibility of analyses and updating by algorithm.
+
+Our proposed naming scheme that implements these desired characteristics is
+
+ ``SCHEMEID.URI.NAMETYPE[_INFOSTRING[_nSEQUENCESTRING]][_vVERSIONSTRING].FILETYPE``
+where ``.`` is a reserved character that may not appear in field except as defined below in VERSIONSTRING.  The fields, which are drawn from the set of websafe characters are defined thus:
+
+:SCHEMEID: is the unique name of the scheme, which can definitively associated with a URL at run time of dependent programs.  E.g., ``LegFed`` implies a consistently-named set of files at a single URL.
+
+:URI: is a hierarchical set of identifiers separated by ``.`` characters that usually reflect a directory hierarchy but which may be arbitrarily flattened if desired.  These identifiers themselves follow the NAME field conventions as to possible INFOSTRING, SEQUENCESTRING and VERSIONSTRING suffixes.
+
+:NAMETYPE: Is an informative name that does not include underscores.  NAMETYPE is usually drawn from a controlled dictionary of possibilities, and ``meta_iron`` will produce a warning if it is not found.  A separate page describing NAMETYPES that we have implemented may be found on this wiki.
+
+:INFOSTRING: Is an optional informative string that may include underscores.  INFOSTRING may not have ``_n`` or ``_v`` as the trailing underscore glyphs because of possible confusion with SEQUENCESTRINGs and VERSIONSTRINGs.  It is recommended that you use capitals (e.g., ``yea_Verily``) to avoid this confusion.
+
+:SEQUENCESTRING: Is an optional, alphanumeric string intended for use when related files need to be iterated over in lexicographic order.  For example, ``genome_chromosome_n1.fna`` and ``genome_chromosome_n1a.fna``.
+
+:VERSIONSTRING: Is an optional dot-separated numeral hierarchical version string. Files with VERSIONSTRING always supersede un-versioned files, no matter what the value of the lowest VERSIONSTRING is.
+
+:FILETYPE: A strictly-controlled file extension.  File extensions *must* be found in the dictionary of known file types, or meta_iron will produce an error.
