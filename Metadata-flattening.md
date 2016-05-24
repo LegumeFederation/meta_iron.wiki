@@ -34,38 +34,44 @@ Here is the scheme meta_iron uses to address these goals:
 
 * The data hierarchy is reflected in a directory hierarchy.  There
   are no OS-specific tricks such as symlinks or unions.  File names
-  are kept as simple as possible.  Versioning 
-  
-* Every directory in the tree requires a file in YAML format
-  called "node_metadata.yaml" that defines the directory type (e.g.,
-  transcriptome or assembly) as well as any directory-type-specific
-  metadata (e.g., exact genome sizes).  YAML was picked because:
-  	   - it is easily read and edited by humans
-	   - it has flexible data types
-	   - parsers for it exist in most languages, including JavaScript
+  are kept as simple as possible.  
+
+* There is only one filetype for metadata, and it is a tab-separated
+  file with linux/MacOS linefeeds.  These files all have the extension
+  ".tsv" and have keying and versioning info that make them safe for
+  flattening.
+
+* There is a required "root_metadata*.tsv" file that
+  defines the dictionary of possible variable names and attributes.
+  Any variable that is not in this map will throw an exception at meta_iron
+  run time.  The following is the list of attribute definitions, each corresponding
+  to a column:
+        -type: one of the following strings: ['string', 'float', 'integer', 'string_list', 'integer_list', 'float_list'].  If not specified, the default is 'string'.  
+	-label: a short printable label with caps, e.g. "Genome Size"
+	-units: a units string, e.g. "Mbp" or "signatures/Gbp"
+	-description: A long description suitable for tooltips.
+	-index: A boolean, that if present and true, results in
+	 the value being indexed by the site indexer (e.g., by IRODS
+         metadata or Lucene).
+
+* Every directory with metadata requires a "node_metadata*.tsv" that defines 
+  the directory type (e.g., transcriptome or assembly) as well as any directory-type-specific
+  metadata (e.g., exact genome sizes).  There are two columns in this
+  file, a variable name and a value.  
 
 * meta_iron produces a flattened metadata file for every node in the
-  tree called "metadata.yaml".  meta_iron produces this file by
-  traversing nodes up the tree until it finds a root_metadata.yaml
-  file which defines the root.  It then overloads descendants in order
-  into a flat namespace.  It also searches for children (one level
-  deep only) and loads their types into a "children" map.
-
-* There is a "metameta" map in the root_metadata.yaml file that
-  defines the dictionary of possible variable names.  Any variable
-  that is not in this map will throw an exception at metadata
-  compiling time.  Each variable potentially has three items in a
-  submap:
-	-label: a short printable label, e.g. "Genome Size"
-	-units: a units string, e.g. "Mbp" or "signatures/Gbp"
-	-desc: A short description suitable for tooltips.
-	-index: A boolean, that if present and true, results in
-	 the value being indexed (e.g., by IRODS metadata or Lucene.
+  tree called "metadata*.tsv".  meta_iron produces this file by
+  traversing nodes up the tree until it finds the root metadata
+  file.  It then overloads descendants in order into a flat namespace
+  doing type and bounds checking.
 
 * meta_iron understands a variety of directory types and file types
   and will attempt populate metadata entries by programmatic means
   (i.e., by running gaemr on assembly files).
 
-* meta_iron has naming conventions stored in the metameta map, and will
-  enforce these naming conventions.
+* meta_iron understands naming, keying, and versioning conventions
+  and can handle file renaming.
+
+* meta_iron understands curation preference and can deliver the
+  preferred file in the latest version.
 
