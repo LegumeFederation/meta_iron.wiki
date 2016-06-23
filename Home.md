@@ -3,14 +3,10 @@ Design Goals
 There are numerous challenges in dealing gracefully with metadata. Here are the ones that ``meta_iron``
 was designed to address:
 
-1. Consumers need to easily read, write, and parse metadata regardless of:
-
+1. Consumers need to easily read, write, and parse metadata regardless of
 ..* whether they are human or software
-
 ..* which computer language or editor they prefer
-
 ..* whether they are running in the browser or a standalone environment
-
 ..* whether served dynamically or are downloaded as static files
 
 2. Metadata is hierarchical in nature, and may be undefined at some
