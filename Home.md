@@ -3,13 +3,12 @@ Design Goals
 There are numerous challenges in dealing gracefully with metadata. Here are the ones that ``meta_iron``
 was designed to address:
 
-1. Consumers need to easily read, write, and parse metadata regardless of
-..* whether they are human or software
-..* which computer language or editor they prefer
-..* whether they are running in the browser or a standalone environment
-..* whether served dynamically or are downloaded as static files
+1. Metadata needs *easy access*.  Consumers need to parse and write metadata regardless of 
+   whether they are human or software, which computer language or editor they prefer,
+  whether they are running in the browser or a standalone environment,
+  whether served dynamically or are downloaded as static files.
 
-2. Metadata is hierarchical in nature, and may be undefined at some
+2. Metadata is *hierarchical* in nature, and may be undefined at some
   levels and re-defined at others.  Consumers need to be able to
   access metadata from any part of a hierarchy without having to
   (download and) parse the higher levels.  This implies metadata needs
@@ -59,7 +58,7 @@ Here is the scheme meta_iron uses to address these goals:
   file, a variable name and a value.  
 
 * meta_iron produces a flattened metadata file for every node in the
-  tree called "*metadata*.tsv".  meta_iron produces this file by
+  tree called "metadata.tsv".  meta_iron produces this file by
   traversing nodes up the tree until it finds the root metadata
   file.  It then overloads descendants in order into a flat namespace
   doing type and bounds checking.
