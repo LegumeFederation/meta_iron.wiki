@@ -1,7 +1,7 @@
 Design Goals
 ============
-There are numerous challenges in dealing gracefully with metadata. Here are the ones that ``meta_iron``
-was designed to address:
+Metadata is simply data that comes in small irregular chunks. Good metadata make both the creqtor's and the consumer's
+life easier by regularizing data discovery without having to enforce or encode a complex file-naming convention.  Original file   names, provenance, and supercession can all be encoded into metadata. There are numerous challenges in dealing gracefully with metadata. Here are the ones that ``meta_iron``was designed to address:
 
 1. Metadata needs *easy access*.  Consumers need to parse and write metadata regardless of 
    whether they are human or software, which computer language or editor they prefer,
@@ -20,15 +20,9 @@ was designed to address:
    into variable names, because units need special characters and
    definitions need sentences.
 
-4. Good metadata make both database maintainer's and the programmer's
-   jobs easier by regularizing data discovery without having to
-   enforce or encode a complex file-naming convention.  Original file
-   names, provenance, and supercession can all be encoded into metadata.
-
-5. Consumers should be able to easily add to metadata or change it if
+4. Consumers should be able to easily *add to or overwrite metadata* if
    they want so long as it resides in a private space.  This is the
    normal mode for data store developers who will later publish.
-
 
 Here is the scheme meta_iron uses to address these goals:
 
