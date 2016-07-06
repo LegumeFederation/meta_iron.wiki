@@ -1,24 +1,18 @@
-Design Goals
-============
-Metadata is simply data that comes in small irregular chunks. Good metadata make both the creqtor's and the consumer's
-life easier by regularizing data discovery without having to enforce or encode a complex file-naming convention.  Original file   names, provenance, and supercession can all be encoded into metadata. There are numerous challenges in dealing gracefully with metadata. Here are the ones that ``meta_iron``was designed to address:
+Metadata is simply data that comes in small irregular chunks. Good metadata make life easier for both data publisher and data consumer by regularizing data discovery.  There are numerous challenges in dealing gracefully with metadata. Here are the ones that ``meta_iron`` was designed to address:
 
 1. Metadata needs *easy access*.  Consumers need to parse and write metadata regardless of 
    whether they are human or software, which computer language or editor they prefer,
-  whether they are running in the browser or a standalone environment,
-  whether served dynamically or are downloaded as static files.
+   whether they are running in the browser or a standalone environment,
+   whether served dynamically or are downloaded as static files.
 
 2. Metadata is *hierarchical* in nature, and may be undefined at some
-  levels and re-defined at others.  Consumers need to be able to
-  access metadata from any part of a hierarchy without having to
-  (download and) parse the higher levels.  This implies metadata needs
-  to be *flattened* prior to consumption.
+   levels and re-defined at others.  Consumers need to be able to
+   access metadata from any part of a hierarchy without having to
+   (download and) parse the higher levels.  This implies metadata needs
+   to be *flattened* prior to consumption.
 
-3. Metadata has *attributes* as well as values, e.g., units and definitions.
-   These need to be propaged to the
-   UI but not indexed.  For syntactical reasons they can't just be put
-   into variable names, because units need special characters and
-   definitions need sentences.
+3. Metadata has *attributes* as well as values, e.g., units and descriptions.
+   These need to be propagated to the user interface but not indexed.
 
 4. Consumers should be able to easily *add to or overwrite metadata* if
    they want so long as it resides in a private space.  This is the
@@ -35,16 +29,11 @@ Here is the scheme meta_iron uses to address these goals:
   ".tsv" and have keying and versioning info that make them safe for
   flattening.
 
-* There is a required "root_metadata*.tsv" file that
+* There is a required ``root_metadata*.tsv`` file that
   defines the dictionary of possible variable names and attributes.
   Any variable that is not in this map will throw an exception at meta_iron
   run time.  The following is the list of attribute definitions, each corresponding
   to a column:
-..* type: one of the following strings: ['string', 'float', 'integer', 'string_list', 'integer_list',      'float_list'].  If not specified, the default is 'string'.  
-..* label: a short printable label with caps, e.g. "Genome Size"
-..* units: a units string, e.g. "Mbp" or "signatures/Gbp"
-..* description: A long description suitable for tooltips.
-..* index: A boolean, that if present and true, results in the value being indexed by the site indexer (e.g., by IRODS metadata or Lucene).
 
 * Every directory with metadata requires a "node_metadata*.tsv" that defines 
   the directory type (e.g., transcriptome or assembly) as well as any directory-type-specific
