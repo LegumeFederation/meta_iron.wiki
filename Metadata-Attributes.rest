@@ -4,17 +4,19 @@ Here is the complete list of attributes that meta_iron recognizes:
 Attribute      Description
 ============== ===========
 name           A string suitable for use as an identifier (as determined by python ``.isidentifier())``.
+value          V.
 type           A valid type, e.g. ``integer``.
-value          A string to be passed through type conversion.
 label          A short printable label with caps, e.g. ``Genome Size``.
 units          A units string, e.g. ``signatures/Mbp``.
+index          A boolean, that if present and true, results in the value being indexed by the site indexer (e.g., IRODS metadata or Lucene).
+format         Format for string values, default is ``text``, but could be ``markdown`` or ``restructuredText``.
 encoding       Unicode encoding for the string and string-derived types.  Default is ``UTF-8``.
 min            Minimum value for numeric types.
 max            Maximum value for numeric types.
 precision      Number of digits beyond the decimal point for ``float`` types.
 width          Width of the field in characters.
 allowed_values List of allowed values, useful for class variables.
-description    A long description suitable for tooltips.  If of the form ``@filename``, where ``filename`` is a text file in the current directory, the description string is replaced by that file.
-format         Format for the description, default is ``text``, but could be ``markdown`` or ``restructuredText``.
-index          A boolean, that if present and true, results in the value being indexed by the site indexer (e.g., IRODS metadata or Lucene).
+description    A long description, as sentences, suitable for tooltips.  If of the form ``@filename``, where ``filename`` is a text file in the current directory, the description string is replaced by that file.
 ============== ===========
+
+Each of these attributes corresponds to a column in metadata files.  The order of columns in metadata files is not important, and not all attributes need be present.  Attributes not defined here are simply passed along as string values without verification.
