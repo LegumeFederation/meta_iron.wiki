@@ -7,9 +7,9 @@ string         A UniCode string using the encoding specified in the ``encoding``
 URL            A string that is a valid URL, e.g., ``http://legumefederation.org``.
 version        A string that is a valid version specifier, e.g., ``v0.1a1`.  Must begin with ``v``.
 OID            A string that is a valid Object ID, e.g. ``LegFed000124v2.2``.
-path           A string that is a valid path to a file relative to the current directory e.g., ``subdir/README.txt`.  Absolute paths are not allowed, nor are paths that refer to directories above the current directory.  Path separators must always be specified with ``/``, regardless of OS convention.  
+path           A string that is a valid path to a file relative to the current directory e.g., ``subdir/README.txt``.  Absolute paths are not allowed, nor are paths that refer to directories above the current directory.  Path separators must always be specified with ``/``, regardless of OS convention.  
 integer        An integer value.   Internal representation is ``BigInt`` and not limited in size.
-float          A floating-point value, possibly with exponent e.g., "1.0E-10".
+float          A floating-point value, possibly with exponent e.g., ``1.0E-10``.
 boolean        A boolean value encoded by one of the following on input, ``true false t f yes no y n 1 0`` without regard to capitalization.  When ``meta_iron`` writes flattened boolean types, it will use only ``true`` or ``false``.
 ============== ==================
 
