@@ -3,17 +3,17 @@ Here is the complete list of attributes that meta_iron recognizes:
 ============ ===========
 Attribute    Description
 ============ ===========
-name         A string suitable for use as an identifier (as determined by python .isidentifier()).
-type         A valid type, e.g. "integer".
+name         A string suitable for use as an identifier (as determined by python ``.isidentifier())``.
+type         A valid type, e.g. ``integer``.
 value        A string to be passed through type conversion.
-label        A short printable label with caps, e.g. "Genome Size".
-units        A units string, e.g. "signatures/Mbp".
+label        A short printable label with caps, e.g. ``Genome Size``.
+units        A units string, e.g. ``signatures/Mbp``.
 encoding     Unicode encoding for string types.  Default is ``UTF-8``.
 min          Minimum value for numeric types.
 max          Maximum value for numeric types.
 precision    Number of digits beyond the decimal point for ``float`` types.
 allowed_values List of allowed values, useful for class variables.
-description  A long description suitable for tooltips.  If of the form "@filename", where "filename" is a text file in the current directory, the description string is replaced by that file.
-desc_format  Format for the description, default is "str", but could be "md" for markdown or "rst" for restructured text.  Handling of markups is by downstream applications.
+description  A long description suitable for tooltips.  If of the form ``@filename``, where ``filename`` is a text file in the current directory, the description string is replaced by that file.
+format  Format for the description, default is ``text``, but could be ``markdown`` or ``restructuredText``.
 index        A boolean, that if present and true, results in the value being indexed by the site indexer (e.g., IRODS metadata or Lucene).
 ============ ===========
