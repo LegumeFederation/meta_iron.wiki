@@ -3,7 +3,7 @@ Here is the complete list of attributes that meta_iron recognizes:
 ============ ===========
 Attribute    Description
 ============ ===========
-name         A string suitable for use as an identifier (special characters are limited).
+name         A string suitable for use as an identifier (as determined by python .isidentifier()).
 type         A valid type, e.g. "integer".
 value        A string to be passed through type conversion.
 label        A short printable label with caps, e.g. "Genome Size".
