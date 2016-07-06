@@ -1,6 +1,6 @@
 The following atomic types are defined in meta_iron:
 
-============== =================
+============== ==================
 Type           Description
 ============== ==================
 string         A UniCode string using the encoding specified in the ``encoding`` attribute.  If the string is of the form ``@path`` where ``path`` is a file path as defined below, the value will be replaced with the contents of the file.  This is useful for long strings that may include multiple lines.
