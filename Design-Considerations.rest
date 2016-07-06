@@ -15,14 +15,12 @@ Metadata is simply data that comes in small irregular chunks. Good metadata make
    These need to be propagated to the user interface but not indexed.
 
 4. Consumers should be able to easily *add to or overwrite metadata* if
-   they want so long as it resides in a private space.  This is the
-   normal mode for data store developers who will later publish.
+   they want so long as it resides in a private space.
 
 Here is the scheme meta_iron uses to address these goals:
 
 * The data hierarchy is reflected in a directory hierarchy.  There
-  are no OS-specific tricks such as symlinks or unions.  File names
-  are kept as simple as possible.  
+  are no OS-specific tricks such as symlinks or unions.  
 
 * There is only one filetype for metadata, and it is a tab-separated
   file with linux/MacOS linefeeds.  These files all have the extension
@@ -31,27 +29,17 @@ Here is the scheme meta_iron uses to address these goals:
 
 * There is a required ``root_metadata*.tsv`` file that
   defines the dictionary of possible variable names and attributes.
-  Any variable that is not in this map will throw an exception at meta_iron
-  run time.  The following is the list of attribute definitions, each corresponding
-  to a column:
+  Any variable that is not in this map will result in a warning at
+  run time.
 
 * Every directory with metadata requires a "node_metadata*.tsv" that defines 
   the directory type (e.g., transcriptome or assembly) as well as any directory-type-specific
   metadata (e.g., exact genome sizes).  There are two columns in this
   file, a variable name and a value.  
 
-* meta_iron produces a flattened metadata file for every node in the
-  tree called "metadata.tsv".  meta_iron produces this file by
-  traversing nodes up the tree until it finds the root metadata
-  file.  It then overloads descendants in order into a flat namespace
-  doing type and bounds checking.
+* meta_iron can produce a flattened metadata file in the directory in which it is run 
+  called "metadata.tsv".
 
 * meta_iron understands a variety of directory types and file types
   and will attempt populate metadata entries by programmatic means
   (i.e., by running ``gaemr`` on assembly files).
-
-* meta_iron understands naming, keying, and versioning conventions
-  and can handle file renaming.
-
-* meta_iron understands curation preference and can deliver the
-  preferred file in the latest version.
