@@ -1,6 +1,7 @@
-Metadata is simply data that comes in small irregular chunks. Good metadata make life easier for both data publisher and data consumer by regularizing data discovery.  There are numerous challenges in dealing gracefully with metadata. Here are the ones that ``meta_iron`` was designed to address:
+Metadata is simply data that comes in small irregular chunks. Good metadata make life easier for both data publisher and data consumer by regularizing data discovery.  It is distressingly easy for metadata to become
+separated from the data they modify, and in our experience with genomic data this happens a lot.  There are numerous challenges in dealing gracefully with metadata. Here are the ones that ``meta_iron`` was designed to address:
 
-1. Metadata needs *easy access*.  Consumers need to parse and write metadata regardless of 
+1. Metadata needs *easy access*.  Consumers need to generate and parse metadata regardless of 
    whether they are human or software, which computer language or editor they prefer,
    whether they are running in the browser or a standalone environment,
    whether served dynamically or are downloaded as static files.
@@ -11,35 +12,27 @@ Metadata is simply data that comes in small irregular chunks. Good metadata make
    (download and) parse the higher levels.  This implies metadata needs
    to be *flattened* prior to consumption.
 
-3. Metadata has *attributes* as well as values, e.g., units and descriptions.
-   These need to be propagated to the user interface but not indexed.
+3.  Metadata has `types <Metadata_Types'>`_, and needs provisions for type checking of values.
 
-4. Consumers should be able to easily *add to or overwrite metadata* if
-   they want so long as it resides in a private space.
+4. Metadata has `attributes <Metadata_Attributes>`_ such as units, descriptions, allowed values, and bounds.
+   These need to be checked, where possible, and propagated to the user interface, but not indexed.
+
+5. Consumers should be able to easily *add to or overwrite metadata* if
+   they want.
 
 Here is the scheme meta_iron uses to address these goals:
 
-* The data hierarchy is reflected in a directory hierarchy.  There
-  are no OS-specific tricks such as symlinks or unions.  
+* There is only one type of file for metadata, a tab-separated
+  file with linux/MacOS linefeeds and extension ``.tsv``.
 
-* There is only one filetype for metadata, and it is a tab-separated
-  file with linux/MacOS linefeeds.  These files all have the extension
-  ".tsv" and have keying and versioning info that make them safe for
-  flattening.
-
-* There is a required ``root_metadata*.tsv`` file that
+* There is a required ``*root_metadata.tsv`` file that
   defines the dictionary of possible variable names and attributes.
-  Any variable that is not in this map will result in a warning at
-  run time.
+  Any metadata name that is not in this map will result in a warning.
 
-* Every directory with metadata requires a "node_metadata*.tsv" that defines 
+* Every directory with metadata requires a ``*node_metadata.tsv`` that defines 
   the directory type (e.g., transcriptome or assembly) as well as any directory-type-specific
-  metadata (e.g., exact genome sizes).  There are two columns in this
-  file, a variable name and a value.  
+  metadata (e.g., exact genome sizes).  There are usually two values in this type of file,
+  name and values, but there could be more.
 
 * meta_iron can produce a flattened metadata file in the directory in which it is run 
-  called "metadata.tsv".
-
-* meta_iron understands a variety of directory types and file types
-  and will attempt populate metadata entries by programmatic means
-  (i.e., by running ``gaemr`` on assembly files).
+  called ``*metadata.tsv``, where the prefix follows the input ``*node_metadata.tsv`` name.
