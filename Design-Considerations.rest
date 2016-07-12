@@ -1,5 +1,21 @@
-Metadata is simply data that comes in small irregular chunks. Good metadata make life easier for both data publisher and data consumer by regularizing data discovery.  It is distressingly easy for metadata to become
-separated from the data they modify, and in our experience with genomic data this happens a lot.  There are numerous challenges in dealing gracefully with metadata. Here are the ones that ``meta_iron`` was designed to address:
+tool to flatten and smooth hierarchical descriptive metadata
+=====
+
+What is hierarchical descriptive metadata?
+--------
+
+Metadata is data about other data, and it comes in two flavors: *structural
+metadata* which characterizes containers and content (e.g., directory
+listings and checksums) and *descriptive metadata* which characterizes the
+provenance, statistics, and purpose of the data in the container.  At its
+simplest, descriptive metadata can be thought of a set of key:value pairs
+(e.g., ``genome_size: 3.1 Gbp``), but even this simple example shows the
+challenge because of the issues of dealing with units and naming. Good
+descriptive metadata make life easier for both data publisher and data
+consumer by improving data discovery, reproducibility, and reusability.
+
+There are numerous challenges in dealing gracefully with metadata. Here are
+the ones that ``meta_iron`` was designed to address:
 
 1. Metadata needs *easy access*.  Consumers need to generate and parse metadata regardless of 
    whether they are human or software, which computer language or editor they prefer,
