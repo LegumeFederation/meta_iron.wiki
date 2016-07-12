@@ -5,7 +5,7 @@ Attribute      Description
 ============== ===========
 name           A string suitable for use as an identifier (as determined by python ``.isidentifier())``.  This attribute is required and must be in column 1 of the input file.  If the name is not valid, a warning will be produced and the entry will be ignored.
 
-type           A valid `Metadata Type https://github.com/LegumeFederation/meta_iron/wiki/Metadata-Types`_, e.g. ``integer``.
+type           A valid metadata type_, e.g. ``integer``.
 
 value          A value, encoded as a string with encoding specified by ``encoding``, of type specified by ``type`` that passes optional bounds checking specified by ``min`` and ``max``.  If the type conversion or bounds checking fail, a warning will be produced and the entry will be ignored.
 
@@ -33,3 +33,5 @@ description    A long description, as sentences, suitable for tooltips.  If of t
 ============== ===========
 
 Each of these attributes corresponds to a column in metadata files.  The order of columns in metadata files is not important, and not all attributes need be present.  Attributes not defined here are simply passed along as string values without verification.
+
+.. _type: https://github.com/LegumeFederation/meta_iron/wiki/Metadata-Types
