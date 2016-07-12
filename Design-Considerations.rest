@@ -20,19 +20,35 @@ separated from the data they modify, and in our experience with genomic data thi
 5. Consumers should be able to easily *add to or overwrite metadata* if
    they want.
 
-Here is the scheme meta_iron uses to address these goals:
+Here is the scheme ``meta_iron`` implements to address these goals:
 
-* There is only one type of file for metadata, a tab-separated
-  file with linux/MacOS linefeeds and extension ``.tsv``.
+* There is only one type of metadata file for both input and output, a tab-separated
+  file with extension ``.tsv``. Output files will have unix end-of-line characters regardless
+  of the platform on which they were generated. 
 
-* There is a required ``*root_metadata.tsv`` file that
-  defines the dictionary of possible variable names and attributes.
-  Any metadata name that is not in this map will result in a warning.
+* There is a required ``*root_metadata.tsv`` file in the top-level directory that defines the
+  dictionary of possible metadata names
+  and attributes. The asterisk implies that any prefix will be honored, but there can only be one
+  file that matches this pattern in a given directory.  Any metadata name that is not in this map
+  will still be processed, but result in a warning at runtime.
 
 * Every directory with metadata requires a ``*node_metadata.tsv`` that defines 
-  the directory type (e.g., transcriptome or assembly) as well as any directory-type-specific
-  metadata (e.g., exact genome sizes).  There are usually two values in this type of file,
-  name and values, but there could be more.
+  any directory-type-specific metadata (e.g., exact genome sizes).  This is usually simple name-value
+  mapping but other attributes could be defined or overrided in this file.  There must be a chain of
+  node metadata files in every parent directory until the root, but intermediate parents can be empty.
 
-* meta_iron can produce a flattened metadata file in the directory in which it is run 
-  called ``*metadata.tsv``, where the prefix follows the input ``*node_metadata.tsv`` name.
+* ``meta_iron`` produces a flattened metadata file in the directory in which it is run 
+  called ``*metadata.tsv``, where the prefix follows the input ``*directory_metadata.tsv`` name.
+
+``meta_iron`` is a simple tool, and there are several important cases of metadata that it does *not*
+ address, specifically: 
+
+===========================  =================
+file-level metadata          Operations have a granularity of directory level only.  This implies that horizontally-organized metadata files (e.g., separate latitude and longitude for a set of files in a directory) are not recognized or processed.  
+
+generation of input metadata There is no concept of different directory or file types nor support
+for generating the input metadata files.  This is left up to other domain-specific tools.
+
+packaging                    The slew of issues around packaging, including recognition of parent or child directories, enforcement of file-naming conventions, versioning, checksumming, and renaming.
+
+===========================  =================
