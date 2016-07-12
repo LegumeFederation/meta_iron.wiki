@@ -12,9 +12,9 @@ separated from the data they modify, and in our experience with genomic data thi
    (download and) parse the higher levels.  This implies metadata needs
    to be *flattened* prior to consumption.
 
-3.  Metadata has `types <Metadata_Types'>`_, and needs provisions for type checking of values.
+3.  Metadata has `types <Metadata-Types>`_, and needs provisions for type checking of values.
 
-4. Metadata has `attributes <Metadata_Attributes>`_ such as units, descriptions, allowed values, and bounds.
+4. Metadata has `attributes <Metadata-Attributes>`_ such as units, descriptions, allowed values, and bounds.
    These need to be checked, where possible, and propagated to the user interface, but not indexed.
 
 5. Consumers should be able to easily *add to or overwrite metadata* if
