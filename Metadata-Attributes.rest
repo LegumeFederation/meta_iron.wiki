@@ -5,7 +5,7 @@ Attribute      Description
 ============== ===========
 name           A string suitable for use as an identifier (as determined by python ``.isidentifier())``.  This attribute is required and must be in column 1 of the input file.  If the name is not valid, a warning will be produced and the entry will be ignored.
 
-type           A valid type, e.g. ``integer``.
+type           A valid `Metadata Type /wiki/Metadata_Types`, e.g. ``integer``.
 
 value          A value, encoded as a string with encoding specified by ``encoding``, of type specified by ``type`` that passes optional bounds checking specified by ``min`` and ``max``.  If the type conversion or bounds checking fail, a warning will be produced and the entry will be ignored.
 
